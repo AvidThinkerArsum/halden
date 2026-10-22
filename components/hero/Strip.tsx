@@ -61,6 +61,23 @@ export function Strip({ copy }: { copy: (typeof SEASON)[keyof typeof SEASON] }) 
   return (
     <section id="top" data-nav="light" className="paper relative px-4 pb-20 pt-28 sm:px-8">
       <div className="mx-auto max-w-[1400px]">
+        <div className="mb-14 max-w-3xl">
+          <p className="eyebrow text-cedar">
+            {site.descriptor} · {site.town}, {site.state}
+          </p>
+          <h1 className="display mt-4 text-5xl text-graphite sm:text-7xl">
+            Drawn in winter.
+            <br />
+            <em className="text-moss">Lived in by summer.</em>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-graphite/75">
+            Terraces, walls, planting and lighting on {site.region}, designed by the crew that builds them, with a fixed price before anyone digs. {copy.hero}
+            <Sample />
+          </p>
+          <a href="#reserve" className="pill mt-8 min-h-11">
+            Start with a design <span aria-hidden>↗</span>
+          </a>
+        </div>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <TitleBlock stage="light" compact={false} />
           <p className="max-w-sm font-mono text-[11px] uppercase leading-relaxed tracking-[0.12em] text-graphite/60">
@@ -85,20 +102,6 @@ export function Strip({ copy }: { copy: (typeof SEASON)[keyof typeof SEASON] }) 
             </li>
           ))}
         </ol>
-        <div className="mt-14 max-w-3xl">
-          <h1 className="display text-5xl text-graphite sm:text-7xl">
-            Drawn in winter.
-            <br />
-            <em className="text-moss">Lived in by summer.</em>
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-graphite/75">
-            {copy.hero}
-            <Sample />
-          </p>
-          <a href="#reserve" className="pill mt-8">
-            {copy.pill} <span aria-hidden>↗</span>
-          </a>
-        </div>
       </div>
     </section>
   );

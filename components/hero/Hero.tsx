@@ -56,6 +56,9 @@ function PinnedHero() {
   const [dev, setDev] = useState({ masks: false, trace: false, nogl: false });
   const tbRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  // the promise card's footprint, so callouts on wide screens plot around it
+  const [introBox, setIntroBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [tbH, setTbH] = useState(0);
   // the title block steps aside wherever it would sit under the line (phones, tablets)
   const [tbYield, setTbYield] = useState(false);
@@ -259,9 +262,29 @@ function PinnedHero() {
   const tb = { w: mobile ? 214 : 318, h: tbH || (mobile ? 104 : 132), r: mobile ? 12 : 28, b: mobile ? 84 : 28 };
   const tbRect = { x: vp.w - tb.r - tb.w, y: vp.h - tb.b - tb.h, w: tb.w, h: tb.h };
   const cueRect = { x: 0, y: vp.h - (mobile ? 140 : 90), w: mobile ? 110 : 200, h: 90 };
+  useEffect(() => {
+    const el = introRef.current;
+    if (!el) return;
+    const measure = () => setIntroBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const placed = useMemo(
-    () => placeCallouts(HERO.callouts, rect, vp.w, vp.h, mobile, [tbRect, cueRect], lights.map((l) => l.at), HERO.quiet),
-    [rect, vp, mobile, lights, tbH], // eslint-disable-line react-hooks/exhaustive-deps
+    () =>
+      placeCallouts(
+        HERO.callouts,
+        rect,
+        vp.w,
+        vp.h,
+        mobile,
+        // phones: the card owns the top of the screen until the build starts, and the callouts wait for it to go
+        [tbRect, cueRect, ...(introBox && !mobile ? [introBox] : [])],
+        lights.map((l) => l.at),
+        HERO.quiet,
+      ),
+    [rect, vp, mobile, lights, tbH, introBox], // eslint-disable-line react-hooks/exhaustive-deps
   );
   useEffect(() => {
     const el = headRef.current;
@@ -274,7 +297,14 @@ function PinnedHero() {
   const months = useMemo(() => Object.fromEntries(HERO.callouts.map((c) => [c.id, MONTH_OF[c.stage]])), []);
 
   // ---- scroll-linked opacity (full 0→1 ranges so nothing fades back in) ----
-  const calloutO = useTransform(scrollYProgress, [0, 0.83, 0.87, 1], [1, 1, 0, 0]);
+  const calloutDesk = useTransform(scrollYProgress, [0, 0.83, 0.87, 1], [1, 1, 0, 0]);
+  const calloutPhone = useTransform(scrollYProgress, [0, 0.05, 0.09, 0.83, 0.87, 1], [0, 0, 1, 1, 0, 0]);
+  const calloutO = mobile ? calloutPhone : calloutDesk;
+  // the promise card: there on the first frame, gone once the stone starts going in
+  const introO = useTransform(scrollYProgress, [0, 0.045, 0.09, 1], [1, 1, 0, 0]);
+  const introY = useTransform(scrollYProgress, [0, 0.045, 0.09, 1], [0, 0, -16, -16]);
+  const [introOn, setIntroOn] = useState(true);
+  useMotionValueEvent(scrollYProgress, "change", (p) => setIntroOn(p < 0.085));
   const fixturesO = useTransform(scrollYProgress, [0, 0.035, 0.08, 1], [1, 1, 0, 0]);
   const borderO = useTransform(scrollYProgress, [0, 0.05, 0.16, 1], [1, 1, 0, 0]);
   const cueO = useTransform(scrollYProgress, [0, 0.025, 1], [1, 0, 0]);
@@ -321,6 +351,35 @@ function PinnedHero() {
           </p>
         )}
 
+        {/* the promise, on the first frame: name, line, one button. The drawing plays behind it. */}
+        <motion.div
+          ref={introRef}
+          style={{ opacity: introO, y: introY }}
+          className={`absolute z-20 left-3 right-3 top-[68px] sm:left-8 sm:right-auto sm:top-[88px] sm:max-w-[560px] lg:left-10 ${introOn ? "" : "pointer-events-none"}`}
+        >
+          <div className="border border-graphite/25 bg-vellum/[0.93] p-5 text-graphite shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] backdrop-blur-[3px] sm:p-7">
+            <p className="eyebrow text-cedar">
+              <span className="hidden sm:inline">Landscape </span>Design + Build · {site.town}, {site.state}
+            </p>
+            <h1 className="display mt-3 text-[2.35rem] leading-[0.95] sm:mt-4 sm:text-[3.3rem] lg:text-[3.9rem]">
+              Drawn in winter.
+              <br />
+              <em className="text-moss">Lived in by summer.</em>
+            </h1>
+            <p className="mt-3 max-w-[30rem] text-[14.5px] leading-relaxed text-graphite/80 sm:mt-4 sm:text-[16px]">
+              Terraces, walls, planting and lighting on {site.region}, designed by the crew that builds them, with a fixed price before anyone digs.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6">
+              <a href="#reserve" className="pill min-h-11" tabIndex={introOn ? 0 : -1}>
+                Start with a design <span aria-hidden>↗</span>
+              </a>
+              <a href="#cost" className="ghost hidden text-graphite/80 sm:inline-flex" tabIndex={introOn ? 0 : -1}>
+                See what gardens cost
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
         {/* scroll cue */}
         <motion.div style={{ opacity: cueO }} className={`pointer-events-none absolute left-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-graphite/70 sm:left-8 ${mobile ? "bottom-[98px]" : "bottom-9"}`}>
           <span className="relative block h-9 w-px overflow-hidden bg-graphite/20">
@@ -361,11 +420,11 @@ function PinnedHero() {
             </span>
             {site.town}, {site.state}
           </p>
-          <h1 className="display mt-4 text-[2.7rem] leading-[0.95] sm:text-6xl lg:text-[5rem]">
+          <p className="display mt-4 text-[2.7rem] leading-[0.95] sm:text-6xl lg:text-[5rem]" aria-hidden>
             Drawn in winter.
             <br />
             <em className="text-[#f7dcc0]">Lived in by summer.</em>
-          </h1>
+          </p>
           <p className="mt-5 max-w-[30rem] text-[15px] leading-relaxed text-vellum/80 sm:text-base">
             {copy.hero}
             <Sample className="text-vellum" />
