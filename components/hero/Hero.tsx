@@ -318,6 +318,20 @@ function PinnedHero() {
   return (
     <section ref={ref} id="top" className="relative bg-vellum" style={{ height: "500svh" }} aria-label={`${site.name}: a garden drawn, then built`}>
       <div ref={stickyRef} data-nav="light" data-ground="0" className="sticky top-0 h-[100svh] w-full overflow-hidden bg-vellum">
+        {/* paper, ground and a hint of planting: what the sheet looks like before the drawing arrives,
+            so the first frame is never a blank page while the photo is fetched and traced */}
+        <div
+          aria-hidden
+          className={`absolute inset-0 transition-opacity duration-1000 ${mode === "gl" ? "opacity-0" : "opacity-100"}`}
+          style={{
+            backgroundImage: [
+              "radial-gradient(70% 38% at 50% 92%, rgba(140,143,138,0.22), transparent 70%)",
+              "radial-gradient(28% 30% at 18% 34%, rgba(94,107,74,0.14), transparent 70%)",
+              "radial-gradient(26% 28% at 80% 32%, rgba(94,107,74,0.12), transparent 70%)",
+              "linear-gradient(to bottom, #f3efe6 0%, #f3efe6 46%, #ece6d9 100%)",
+            ].join(","),
+          }}
+        />
         <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${mode === "gl" ? "opacity-100" : "opacity-0"}`} aria-hidden />
         {mode === "fallback" && <Fallback src={photoUrl ?? heroSrc(1600)} rect={rect} progress={scrollYProgress} processed={processed} />}
         <span className="sr-only">
@@ -346,7 +360,7 @@ function PinnedHero() {
         )}
 
         {mode === "loading" && (
-          <p className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-graphite/50">
+          <p className="absolute inset-x-0 bottom-[46%] text-center font-mono text-[10px] uppercase tracking-[0.2em] text-graphite/50 sm:bottom-[30%]">
             <span className="animate-pulse">Plotting sheet L-3</span>
           </p>
         )}

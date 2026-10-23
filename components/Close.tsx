@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site";
+import { heroSrc, site } from "@/lib/site";
 import { useSeason } from "@/lib/season";
 import { fmtTime, localNoon, sunsetUTC } from "@/lib/sun";
 import { Words } from "@/components/ui/Reveal";
@@ -35,9 +35,13 @@ export function Close() {
           {/* before the render exists (or without WebGL): the hero photo, graded to evening */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={site.photos.hero.src}
+            src={heroSrc(1600)}
+            srcSet={`${heroSrc(1600)} 1600w, ${heroSrc(2400)} 2400w`}
+            sizes="(min-width: 768px) 62vw, 100vw"
             alt=""
             loading="lazy"
+            decoding="async"
+            crossOrigin="anonymous"
             className="absolute inset-0 h-full w-full object-cover object-[50%_50%] [filter:brightness(0.42)_saturate(0.55)_contrast(1.1)]"
           />
           <div className="absolute inset-0 bg-[#10243a] mix-blend-multiply opacity-60" />

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { site } from "@/lib/site";
+import { heroSrc, site } from "@/lib/site";
 import { MONTHS, MONTHS_LONG, SEASON, seasonOf, slotsLine, useSeason, type Season } from "@/lib/season";
 import { Rise, Words } from "@/components/ui/Reveal";
 import { Sample } from "@/components/ui/Sample";
@@ -24,7 +24,7 @@ export function Seasons() {
       {/* the terrace in the rain: same photo, relit */}
       <div aria-hidden className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={site.photos.hero.src} alt="" loading="lazy" crossOrigin="anonymous" className="h-full w-full object-cover object-[50%_65%] opacity-40 [filter:grayscale(0.55)_brightness(0.55)_contrast(1.1)]" />
+        <img src={heroSrc(1600)} srcSet={`${heroSrc(1600)} 1600w, ${heroSrc(2400)} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" crossOrigin="anonymous" className="h-full w-full object-cover object-[50%_65%] opacity-40 [filter:grayscale(0.55)_brightness(0.55)_contrast(1.1)]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,32,33,0.92)_0%,rgba(23,32,33,0.55)_45%,rgba(23,32,33,0.94)_100%)]" />
         <div className="rain absolute inset-0 opacity-70" />
       </div>
