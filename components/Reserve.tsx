@@ -118,8 +118,33 @@ export function Reserve() {
   const [sent, setSent] = useState(false);
 
   const place = town[0] ? (town[0] === "Somewhere else" ? "just outside your usual towns" : `in ${town[0]}`) : "in …";
-  const sentence = `Hi ${site.name} — I’m ${place}, thinking about ${scope.length ? list(scope) : "…"}, with a budget around ${budget[0] ?? "…"}, and I’d like to ${when[0] ?? "…"}.`;
+  // while filling in, gaps show as "…"; once sent, the optional clauses drop out if left empty
+  const sentenceOf = (final: boolean) =>
+    final
+      ? `Hi ${site.name} — I’m ${place}${scope.length ? `, thinking about ${list(scope)}` : ""}, with a budget around ${budget[0]}${when[0] ? `, and I’d like to ${when[0]}` : ""}.`
+      : `Hi ${site.name} — I’m ${place}, thinking about ${scope.length ? list(scope) : "…"}, with a budget around ${budget[0] ?? "…"}, and I’d like to ${when[0] ?? "…"}.`;
+  const sentence = sentenceOf(false);
   const fit = budget[0] && budget[0] !== "not sure yet";
+  const first = name.trim().split(/\s+/)[0] || "neighbour";
+  const contactIsEmail = EMAIL.test(contact.trim());
+  // the thank-you mounts after the form's exit: bring it into view and give it focus then
+  const thanksRef = (el: HTMLHeadingElement | null) => {
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (el.getBoundingClientRect().top < 80) el.scrollIntoView({ block: "center" });
+  };
+  const reset = () => {
+    setTown([]);
+    setScope([]);
+    setBudget([]);
+    setWhen([]);
+    setName("");
+    setContact("");
+    setMessage("");
+    setErrors({});
+    setTried(false);
+    setSent(false);
+  };
 
   const check = (): Errors => {
     const e: Errors = {};
@@ -239,7 +264,28 @@ export function Reserve() {
               </motion.form>
             ) : (
               <motion.div key="lead" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-warm/85">This is the lead that lands in {site.name}’s inbox</p>
+                <div role="status">
+                  <h3 ref={thanksRef} tabIndex={-1} className="display text-[2.1rem] leading-tight outline-none sm:text-[2.6rem]">
+                    Thanks, {first} — <em className="text-[#f7dcc0]">we’ll reply within one business day.</em>
+                  </h3>
+                  <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-vellum/75">
+                    We’ll {contactIsEmail ? "email" : "call or text"} {contact.trim()} to book a site walk at a time that suits you. Nothing to prepare: we bring the tape, you bring the
+                    wish list.
+                  </p>
+                </div>
+                <ol className="mt-7 grid grid-cols-1 gap-3 font-mono text-[11.5px] leading-relaxed text-vellum/70 sm:grid-cols-3">
+                  {[
+                    ["Within a day", "We reply and book the site walk."],
+                    ["Week 1", "Walk, measure, soils. About an hour."],
+                    [site.designWeeks, "Concepts, then the set and a fixed price."],
+                  ].map(([w, t]) => (
+                    <li key={w} className="border-t border-vellum/15 pt-3">
+                      <span className="block uppercase tracking-[0.1em] text-warm/85">{w}</span>
+                      {t}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.14em] text-warm/85">This is the lead that lands in {site.name}’s inbox</p>
                 <div className="mt-5 overflow-hidden rounded-md bg-vellum text-graphite shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)]">
                   <div className="border-b border-graphite/10 px-5 py-3 font-mono text-[11px] text-graphite/60">
                     <p>
@@ -252,11 +298,11 @@ export function Reserve() {
                     </p>
                     <p className="mt-1 text-graphite">
                       <span className="inline-block w-16 text-graphite/60">Subject</span>
-                      Design enquiry — {town[0]}, {list(scope)}, {budget[0]}
+                      Design enquiry — {[town[0], list(scope), budget[0]].filter(Boolean).join(", ")}
                     </p>
                   </div>
                   <div className="px-5 py-5">
-                    <p className="display text-[1.35rem] leading-snug">{sentence}</p>
+                    <p className="display text-[1.35rem] leading-snug">{sentenceOf(true)}</p>
                     {message.trim() && <p className="mt-3 whitespace-pre-line text-[14.5px] leading-relaxed text-graphite/80">{message.trim()}</p>}
                     <div className="mt-5 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
                       <span className="rounded-full bg-graphite px-2.5 py-1 text-vellum">{SEASON_TAG[season]}</span>
@@ -269,8 +315,11 @@ export function Reserve() {
                   </div>
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-5">
-                  <button type="button" onClick={() => setSent(false)} className="ghost text-vellum/80">
+                  <button type="button" onClick={() => setSent(false)} className="ghost min-h-11 text-vellum/80">
                     Edit the note
+                  </button>
+                  <button type="button" onClick={reset} className="ghost min-h-11 text-vellum/80">
+                    Start a new request
                   </button>
                   <span className="text-[12.5px] text-vellum/50">Nothing was sent. In the live site this goes to {site.name}, with a text alert.</span>
                 </div>
