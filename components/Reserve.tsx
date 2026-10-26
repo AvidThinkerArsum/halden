@@ -176,7 +176,13 @@ export function Reserve() {
           </p>
           <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.1em] text-vellum/50">
             {slotsLine(season, site.winterSlots)}
-            <Sample className="text-vellum" /> · or call {site.phone}
+            <Sample className="text-vellum" />
+          </p>
+          <p className="mt-4 text-[14.5px] text-vellum/70">
+            Rather talk it through?{" "}
+            <a href={site.phoneHref} className="inline-flex min-h-11 items-center font-mono text-vellum underline decoration-vellum/30 underline-offset-4 hover:text-warm">
+              Call {site.phone}
+            </a>
           </p>
         </div>
 

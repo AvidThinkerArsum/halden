@@ -14,9 +14,11 @@ export function Footer() {
             <p className="display text-[2.2rem] text-vellum [overflow-wrap:anywhere]">{site.name}</p>
             <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.16em]">{site.descriptor} · {site.town}, {site.state}</p>
             <p className="mt-6 text-[14px] leading-relaxed">
-              <a href={site.phoneHref} className="font-mono text-vellum hover:text-warm">{site.phone}</a>
+              <a href={site.phoneHref} className="inline-flex min-h-11 items-center font-mono text-vellum hover:text-warm">{site.phone}</a>
               <br />
-              <a href={`mailto:${site.email}`} className="hover:text-warm">{site.email}</a>
+              <a href="#reserve" className="inline-flex min-h-11 items-center underline decoration-vellum/30 underline-offset-4 hover:text-warm">
+                Send a design request
+              </a>
             </p>
           </div>
           <div className="md:col-span-5">
