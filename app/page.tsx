@@ -6,6 +6,7 @@ import { Layers } from "@/components/Layers";
 import { Costs } from "@/components/Costs";
 import { Seasons } from "@/components/Seasons";
 import { Work } from "@/components/Work";
+import { Questions } from "@/components/Questions";
 import { Reserve } from "@/components/Reserve";
 import { Close } from "@/components/Close";
 import { Footer } from "@/components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
         <Costs />
         <Seasons />
         <Work />
+        <Questions />
         <Reserve />
         <Close />
       </main>
