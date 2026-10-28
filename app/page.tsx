@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { CallBar, ConceptBanner, Nav } from "@/components/Nav";
+import { Proof } from "@/components/Proof";
 import { Sheets } from "@/components/Sheets";
 import { Layers } from "@/components/Layers";
 import { Costs } from "@/components/Costs";
@@ -16,6 +17,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Proof />
         <Sheets />
         <Layers />
         <Costs />

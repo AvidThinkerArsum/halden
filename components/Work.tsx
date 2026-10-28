@@ -133,7 +133,7 @@ export function Work() {
           ))}
         </div>
         <div className="mt-20 grid grid-cols-1 gap-10 border-t border-graphite/15 pt-12 md:grid-cols-2">
-          {site.reviews.map((r) => (
+          {site.reviews.slice(0, 2).map((r) => (
             <figure key={r.who}>
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-graphite/50">Sample review</p>
               <blockquote className="display mt-3 text-[1.55rem] leading-snug sm:text-[1.8rem]">“{r.quote}”</blockquote>

@@ -428,6 +428,13 @@ export const site = {
     { id: "plants", label: "Plant size at install", note: "A 6' vine maple costs more than a 3' one — and saves you four summers." },
     { id: "trees", label: "Trees to protect", note: "Root zones set where walls and footings can go." },
   ],
+  /** Track record shown under the hero. SAMPLE figures for the demo firm. */
+  proof: [
+    { figure: "140+", label: "Eastside gardens drawn and built since 2012" },
+    { figure: "4.9/5", label: "Average from 86 homeowner reviews" },
+    { figure: "92%", label: "Finished on the price quoted with the drawing" },
+    { figure: "5 yr", label: "Warranty on stone, walls and lighting" },
+  ],
   reviews: [
     {
       quote:
@@ -437,6 +444,10 @@ export const site = {
     {
       quote: "Ours was the third quote and the highest. It’s also the only patio on our street that hasn’t moved.",
       who: "Homeowner, Bridle Trails",
+    },
+    {
+      quote: "We had a slope nobody wanted to touch. They drew three walls and a stair, priced it to the dollar, and came in on it.",
+      who: "Homeowner, Finn Hill",
     },
   ],
 };
