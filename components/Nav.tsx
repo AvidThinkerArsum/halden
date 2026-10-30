@@ -62,7 +62,7 @@ export function Nav() {
         </div>
       )}
       <nav className="pointer-events-auto relative mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10" aria-label="Main">
-        <a href="#top" className="group flex min-w-0 items-baseline gap-3">
+        <a href="#top" className="group -my-3 flex min-w-0 items-baseline gap-3 py-3">
           <span className="display truncate text-[1.45rem] leading-none tracking-[-0.01em]">{site.name}</span>
           <span className="hidden font-mono text-[9.5px] uppercase tracking-[0.18em] opacity-60 lg:inline">{site.descriptor}</span>
         </a>

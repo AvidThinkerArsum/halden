@@ -369,13 +369,13 @@ function PinnedHero() {
         <motion.div
           ref={introRef}
           style={{ opacity: introO, y: introY }}
-          className={`absolute z-20 left-3 right-3 top-[68px] sm:left-8 sm:right-auto sm:top-[88px] sm:max-w-[560px] lg:left-10 ${introOn ? "" : "pointer-events-none"}`}
+          className={`absolute z-20 left-3 right-3 top-[68px] sm:left-8 sm:right-auto sm:top-[88px] sm:max-w-[560px] lg:left-10 sm:[@media(max-height:720px)]:top-[76px] sm:[@media(max-height:720px)]:max-w-[500px] ${introOn ? "" : "pointer-events-none"}`}
         >
-          <div className="border border-graphite/25 bg-vellum/[0.93] p-5 text-graphite shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] backdrop-blur-[3px] sm:p-7">
+          <div className="border border-graphite/25 bg-vellum/[0.93] p-5 text-graphite shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] backdrop-blur-[3px] sm:p-7 sm:[@media(max-height:720px)]:p-5">
             <p className="eyebrow text-cedar">
               <span className="hidden sm:inline">Landscape </span>Design + Build · {site.town}, {site.state}
             </p>
-            <h1 className="display mt-3 text-[2.35rem] leading-[0.95] sm:mt-4 sm:text-[3.3rem] lg:text-[3.9rem]">
+            <h1 className="display mt-3 text-[2.35rem] leading-[0.95] sm:mt-4 sm:text-[3.3rem] lg:text-[3.9rem] sm:[@media(max-height:720px)]:text-[2.7rem]">
               Drawn in winter.
               <br />
               <em className="text-moss">Lived in by summer.</em>
