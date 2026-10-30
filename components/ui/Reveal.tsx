@@ -12,13 +12,10 @@ export function Words({ text, italic, className, delay = 0 }: { text?: string; i
     ...(italic ? italic.split(" ") : []).map((w) => ({ w, em: true })),
   ];
   return (
-    <motion.span
-      className={className}
-      aria-label={`${text ?? ""} ${italic ?? ""}`.trim()}
-      initial={reduce ? "show" : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-8% 0px" }}
-    >
+    <motion.span className={className} initial={reduce ? "show" : "hidden"} whileInView="show" viewport={{ once: true, margin: "-8% 0px" }}>
+      {/* one readable copy for screen readers (aria-label on a span is ignored by most of them);
+          the animated words below are presentation only */}
+      <span className="sr-only">{`${text ?? ""} ${italic ?? ""}`.trim()}</span>
       {words.map(({ w, em }, i) => (
         <span key={i} aria-hidden>
           <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">

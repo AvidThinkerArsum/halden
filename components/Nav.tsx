@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
-import { useSeason } from "@/lib/season";
 
 /**
  * Transparent bar whose ink follows what's under it: every section says data-nav="light"
@@ -12,7 +11,6 @@ export function Nav() {
   const [tone, setTone] = useState<"light" | "dark">("light");
   const [scrolled, setScrolled] = useState(false);
   const [atTop, setAtTop] = useState(true);
-  const { copy } = useSeason();
   useEffect(() => {
     let raf = 0;
     const check = () => {
@@ -84,7 +82,7 @@ export function Nav() {
           <a href={site.phoneHref} className="hidden font-mono text-[12px] tracking-[0.04em] opacity-80 transition hover:opacity-100 md:inline">
             {site.phone}
           </a>
-          <a href="#reserve" className="pill hidden !px-4 !py-2.5 !text-[13px] sm:inline-flex" aria-label={copy.primary}>
+          <a href="#reserve" className="pill hidden !px-4 !py-2.5 !text-[13px] sm:inline-flex">
             Start with a design
           </a>
         </div>

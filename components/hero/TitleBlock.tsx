@@ -39,6 +39,7 @@ export function TitleBlock({ stage, compact }: { stage: Stage; compact: boolean 
         compact ? "w-[214px] text-[9px]" : "w-[318px] text-[10px]"
       }`}
       style={{ letterSpacing: "0.08em" }}
+      role="img"
       aria-label={`${site.name}, ${site.descriptor}. Residence, ${site.town}, ${site.state}. Sheet L-3. ${t.label} ${t.value}.`}
     >
       <div className={`flex items-baseline justify-between gap-3 border-b border-graphite/60 ${compact ? "px-2.5 pb-1.5 pt-2" : "px-3.5 pb-2 pt-3"}`}>
