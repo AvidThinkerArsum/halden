@@ -12,6 +12,16 @@ const pct = (k: number) => `${(Math.min(k, MAX) / MAX) * 100}%`;
 export function Costs() {
   const [active, setActive] = useState<string>(site.priceFactors[0].id);
   const f = site.priceFactors.find((p) => p.id === active)!;
+  // arrow keys / Home / End move between the tabs, as a tablist is expected to
+  const onTabKey = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const ids = site.priceFactors.map((p) => p.id);
+    const at = ids.indexOf(active);
+    const next = e.key === "ArrowRight" || e.key === "ArrowDown" ? (at + 1) % ids.length : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (at - 1 + ids.length) % ids.length : e.key === "Home" ? 0 : e.key === "End" ? ids.length - 1 : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    setActive(ids[next]);
+    document.getElementById(`cost-tab-${ids[next]}`)?.focus();
+  };
   return (
     <section id="cost" data-nav="light" className="relative bg-vellum-2 text-graphite">
       <div className="mx-auto max-w-[1500px] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
@@ -101,8 +111,12 @@ export function Costs() {
               {site.priceFactors.map((p) => (
                 <button
                   key={p.id}
+                  id={`cost-tab-${p.id}`}
                   role="tab"
                   aria-selected={active === p.id}
+                  aria-controls="cost-panel"
+                  tabIndex={active === p.id ? 0 : -1}
+                  onKeyDown={onTabKey}
                   onClick={() => setActive(p.id)}
                   className={`chip rounded-full border px-4 py-2 text-[13.5px] transition ${
                     active === p.id ? "border-graphite bg-graphite text-vellum" : "border-graphite/25 bg-vellum/60 text-graphite/80 hover:border-graphite/60"
@@ -112,7 +126,7 @@ export function Costs() {
                 </button>
               ))}
             </div>
-            <motion.p key={f.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="mt-6 max-w-2xl border-l-2 border-cedar pl-4 text-[16px] leading-relaxed text-graphite/85" role="tabpanel">
+            <motion.p key={f.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} id="cost-panel" role="tabpanel" aria-labelledby={`cost-tab-${f.id}`} tabIndex={0} className="mt-6 max-w-2xl border-l-2 border-cedar pl-4 text-[16px] leading-relaxed text-graphite/85">
               {f.note}
             </motion.p>
           </div>
