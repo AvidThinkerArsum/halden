@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
+import { MotionProvider } from "@/components/ui/MotionProvider";
 import { heroSrc, site } from "@/lib/site";
 import "./globals.css";
 
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preload" as="image" href={heroSrc(1600)} media="(max-width: 767.98px)" crossOrigin="anonymous" fetchPriority="high" />
         <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
       </head>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
