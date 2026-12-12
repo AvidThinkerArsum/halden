@@ -32,6 +32,17 @@ map once; `lib/hero/gl.ts` is the single WebGL2 shader). Without WebGL the same 
 are composited in Canvas 2D; only an unreadable (CORS-tainted) photo falls back to an SVG-filter sketch.
 The closing section shows the hero's own last frame (finished, blue hour, every light on).
 
+## Accessibility and motion
+
+- Visitors who ask for reduced motion get the finished drawing at once: the CSS rule stops keyframes and
+  transitions, `MotionConfig reducedMotion="user"` (`components/ui/MotionProvider.tsx`) stops framer-motion
+  transform animation, and the hero and closing parallax are not scroll-driven.
+- The "What moves the price" chips are a real tablist (arrow keys, Home and End) linked to their panel.
+
+## Before the December upgrade
+
+`git checkout pre-upgrade` shows the page as it was before the upgrade; `git checkout main` returns.
+
 ## Dev switches
 
 | URL | What it does |
